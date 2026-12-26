@@ -7,6 +7,9 @@ from ..main import (
 def editor():
     file = Path(edit())
 
+    if not file.exists():
+        raise FileNotFoundError(f"File not found: {file}")
+
     if file.suffix.lower() == ".xlsx":
         df = pd.read_excel(file)
     elif file.suffix.lower() == ".csv":

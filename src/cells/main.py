@@ -22,3 +22,11 @@ def lookup():
     print("\n == Lookup == ")
     Path = input("Enter the spreadsheet Path: ")
     return Path
+
+# Read, I think, too much complex
+def read():
+    print("\n == Read == ")
+    Path = input("Enter the spreadsheet Path: ")
+    return Path
+
+# Why did I just split this main? Why did I don't just make only one function? idk

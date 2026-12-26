@@ -47,6 +47,7 @@ def main():
     edit_parser = subparsers.add_parser("edit")
     list_parser = subparsers.add_parser("list")
     lookup_parser = subparsers.add_parser("lookup")
+    read_parser = subparsers.add_parser("read")
 
     # Parse arguments
     args = parser.parse_args()

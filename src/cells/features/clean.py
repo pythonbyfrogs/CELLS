@@ -10,6 +10,9 @@ from ..main import (
 def cleaner():
     file = Path(clean())
 
+    if not file.exists():
+        raise FileNotFoundError(f"File not found: {file}")
+
     if file.suffix.lower() == ".xlsx":
         df = pd.read_excel(file)
     elif file.suffix.lower() == ".csv":
