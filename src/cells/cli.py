@@ -11,56 +11,46 @@ def main():
     # Program setup
     parser = argparse.ArgumentParser(
         description="""
+        == Clean, Edit, List, Lookup Spreadsheets - CELLS ==
 
-            == Clean, Edit, List, Lookup Spreadsheets - CELLS ==
-            
-            # How does CELLS works?
+        How does CELLS work?
 
-            CELLS asks you for the spreadsheet path, after, the magic starts,
-            it can clean, filter or edit your spreadsheet.
-            
-            Perfect for analyzis and clean spreadesheets. :)
+        CELLS asks for a spreadsheet path and provides
+        tools to clean, edit, visualize and analyze data.
 
-            
-            # These are common CELLS commands used in various situations:
+        Commands:
 
-            Read, list or filter:
-                read        Read your spreadsheet
-                list        Visualize and filter
-                lookup      Filter and analyzis
-                
-            Editing and cleaning:
-                edit        Rename, remove and edit collumns and rows
-                clean       Clean and format spreadsheet
+        read        Read a spreadsheet
+        list        Visualize and filter data
+        lookup      Analyze and group data
+        edit        Modify rows, columns and values
+        clean       Clean and export a spreadsheet
 
-            
-            Please read project's README.md:
-            https://github.com/pythonbyfrogs/CELLS
-
-""",
+        GitHub:
+        https://github.com/pythonbyfrogs/CELLS
+        """,
     formatter_class=argparse.RawDescriptionHelpFormatter
 )
 
     subparsers = parser.add_subparsers(dest="command")
 
-    clean_parser = subparsers.add_parser("clean")
-    edit_parser = subparsers.add_parser("edit")
-    list_parser = subparsers.add_parser("list")
-    lookup_parser = subparsers.add_parser("lookup")
+    subparsers.add_parser("read", help="Read a spreadsheet")
+    subparsers.add_parser("list", help="Visualize and filter data")
+    subparsers.add_parser("lookup", help="Analyze spreadsheet data")
+    subparsers.add_parser("edit", help="Edit spreadsheet data")
+    subparsers.add_parser("clean", help="Clean a spreadsheet")
 
-    # Parse arguments
     args = parser.parse_args()
 
-# Execute
+    commands = {
+        "read": reader,
+        "list": list_spread,
+        "lookup": lookup_spread,
+        "edit": editor,
+        "clean": cleaner
+    }
+
     if args.command is None:
         parser.print_help()
-    elif args.command == "clean":
-        cleaner()
-    elif args.command == "edit":
-        editor()
-    elif args.command == "list":
-        list_spread()
-    elif args.command == "lookup":
-        lookup_spread()
-    elif args.command == "read":
-        reader()
+    else:
+        commands[args.command]()
