@@ -3,8 +3,11 @@ from ..importer import *
 from ..main import clean
 
 
-def cleaner():
-    file = Path(clean()).expanduser()
+def cleaner(file=None):
+    if file is None:
+        file = clean()
+
+    file = Path(file).expanduser()
 
     # Validate file
     if not file.exists():
@@ -25,7 +28,7 @@ def cleaner():
         if suffix == ".xlsx":
             df = pd.read_excel(file)
         else:
-            df = pd.read_csv(file)
+            df = pd.read_csv(file, sep=None, engine="python")
 
     except pd.errors.EmptyDataError:
         raise ValueError("The CSV file is empty.")

@@ -3,8 +3,11 @@ from ..importer import *
 from ..main import list_spreadsheet
 
 
-def list_spread():
-    file = Path(list_spreadsheet()).expanduser()
+def list_spread(file=None):
+    if file is None:
+        file = list_spreadsheet()
+
+    file = Path(file).expanduser()
 
     if not file.exists():
         raise FileNotFoundError(f"File not found: {file}")
@@ -17,7 +20,7 @@ def list_spread():
     if suffix == ".xlsx":
         df = pd.read_excel(file)
     elif suffix == ".csv":
-        df = pd.read_csv(file)
+        df = pd.read_csv(file, sep=None, engine="python")
     else:
         raise ValueError(f"Unsupported extension: {suffix}")
 

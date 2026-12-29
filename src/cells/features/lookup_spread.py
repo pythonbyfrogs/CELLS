@@ -3,8 +3,11 @@ from ..importer import *
 from ..main import lookup
 
 
-def lookup_spread():
-    file = Path(lookup()).expanduser()
+def lookup_spread(file=None):
+    if file is None:
+        file = lookup()
+
+    file = Path(file).expanduser()
 
     if not file.exists():
         raise FileNotFoundError(f"File not found: {file}")
@@ -17,7 +20,7 @@ def lookup_spread():
     if suffix == ".xlsx":
         df = pd.read_excel(file)
     elif suffix == ".csv":
-        df = pd.read_csv(file)
+        df = pd.read_csv(file, sep=None, engine="python")
     else:
         raise ValueError(f"Unsupported extension: {suffix}")
 

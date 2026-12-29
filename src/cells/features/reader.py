@@ -3,8 +3,11 @@ from ..importer import *
 from ..main import read
 
 
-def reader():
-    file = Path(read()).expanduser()
+def reader(file=None):
+    if file is None:
+        file = read()
+
+    file = Path(file).expanduser()
 
     if not file.exists():
         raise FileNotFoundError(f"File not found: {file}")
@@ -21,7 +24,7 @@ def reader():
         if suffix == ".xlsx":
             df = pd.read_excel(file)
         else:
-            df = pd.read_csv(file)
+            df = pd.read_csv(file, sep=None, engine="python")
 
     except pd.errors.EmptyDataError:
         raise ValueError("The CSV file is empty.")

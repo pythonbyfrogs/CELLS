@@ -34,23 +34,25 @@ def main():
 
     subparsers = parser.add_subparsers(dest="command")
 
-    subparsers.add_parser("read", help="Read a spreadsheet")
-    subparsers.add_parser("list", help="Visualize and filter data")
-    subparsers.add_parser("lookup", help="Analyze spreadsheet data")
-    subparsers.add_parser("edit", help="Edit spreadsheet data")
-    subparsers.add_parser("clean", help="Clean a spreadsheet")
+    commands = {
+        "read": ("Read a spreadsheet", reader),
+        "list": ("Visualize and filter data", list_spread),
+        "lookup": ("Analyze spreadsheet data", lookup_spread),
+        "edit": ("Edit spreadsheet data", editor),
+        "clean": ("Clean a spreadsheet", cleaner)
+    }
+
+    for name, (description, _) in commands.items():
+        subparser = subparsers.add_parser(name, help=description)
+        subparser.add_argument(
+            "file",
+            nargs="?",
+            help="Path to the spreadsheet"
+        )
 
     args = parser.parse_args()
-
-    commands = {
-        "read": reader,
-        "list": list_spread,
-        "lookup": lookup_spread,
-        "edit": editor,
-        "clean": cleaner
-    }
 
     if args.command is None:
         parser.print_help()
     else:
-        commands[args.command]()
+        commands[args.command][1](args.file)
